@@ -1,0 +1,222 @@
+﻿@model IEnumerable<GestLocationVoiture.Models.Agence>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    /* Style spécifique pour le bouton CREATE NEW */
+    .btn-create-premium {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        color: white !important;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+
+        .btn-create-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* Optionnel : ajout d'un petit plus (+) avant le texte via CSS si vous n'avez pas FontAwesome */
+        .btn-create-premium::before {
+            margin-right: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    /* ... Keep your existing CSS styles here ... */
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-top: 20px; /* Added some spacing */
+    }
+
+        .table-custom thead {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: #f1f5ff;
+        }
+
+    .actions a {
+        font-weight: 600;
+        text-decoration: none;
+    }
+    /* ... Keep your btn-edit, btn-details, btn-delete styles ... */
+    /* ... Vos autres styles (table-custom, etc.) ... */
+
+    /* Style de base pour les liens d'action */
+    .actions a {
+        font-weight: 600;
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: 0.3s;
+    }
+
+
+
+    /* CREATE NEW - Bleu cadré */
+    .btn-create {
+        color: #0d6efd;
+        border-color: #0d6efd;
+        background-color: transparent;
+    }
+
+        .btn-create:hover {
+            background-color: #0d6efd;
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Style de la table pour s'assurer que les boutons rentrent bien */
+    .table-custom td {
+        vertical-align: middle;
+        padding: 15px;
+    }
+
+    /* Couleurs de fond */
+    .btn-create {
+        background-color: #0d6efd;
+    }
+
+    /* Effet au survol pour voir que c'est cliquable */
+    .btn-custom:hover {
+        opacity: 0.8;
+        transform: translateY(-1px);
+    }
+    /* 1. TABLE STYLE */
+    .table-custom {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-top: 20px;
+    }
+
+        .table-custom thead {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+
+        .table-custom th,
+        .table-custom td {
+            padding: 12px 15px;
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+    /* 3. COULEURS ET LISIBILITÉ DU TEXTE */
+    /* CREATE (Bleu) */
+    .btn-create {
+        background-color: #0d6efd;
+        color: #ffffff !important;
+        margin-bottom: 10px;
+    }
+
+    .btn-edit:hover {
+        color: #000 !important; /* Garde le texte noir pour le jaune même au survol */
+    }
+
+    /* Style de base pour tous les boutons d'action */
+    .btn-premium {
+        display: inline-block;
+        padding: 7px 15px;
+        border-radius: 8px; /* Coins arrondis comme sur l'image */
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        border: none;
+        font-size: 0.9rem;
+        color: white !important; /* Texte blanc par défaut */
+    }
+
+    .btn-yellow {
+        background-color: #ffc107 !important;
+        color: #000 !important;
+    }
+
+    .btn-green {
+        background-color: #198754 !important;
+    }
+
+    .btn-red {
+        background-color: #dc3545 !important;
+    }
+
+    /* Effet au survol */
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+</style>
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn-create-premium">Create New</a>
+</p>
+
+<table class="table-custom">
+    @* Added the class here *@
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Adresse)
+            </th>
+            <th style="text-align: right;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nom)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Adresse)
+                </td>
+                <td style="text-align: right; white-space: nowrap;">
+                    @* Application des classes cadrées sur les boutons *@
+                    <a asp-action="Edit" asp-route-id="@item.IdAgence" class="btn-premium btn-yellow">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.IdAgence" class="btn-premium btn-green">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdAgence" class="btn-premium btn-red">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

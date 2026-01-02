@@ -1,0 +1,233 @@
+/* ================================
+   GLOBAL
+================================ */
+body {
+    background-color: #f5f7fa;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+h4 {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* ================================
+   CONTAINERS
+================================ */
+.content-card {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+/* ================================
+   FORMS
+================================ */
+form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-width: 500px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.form-control {
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s;
+}
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: none;
+    }
+
+/* ================================
+   BUTTONS
+================================ */
+.btn {
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+    }
+
+.btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+    .btn-danger:hover {
+        background-color: #bb2d3b;
+    }
+
+/* ================================
+   LINKS
+================================ */
+a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+/* ================================
+   TABLE (INDEX)
+================================ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+thead {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+    tbody tr:hover {
+        background-color: #f1f5ff;
+    }
+
+/* ================================
+   DETAILS & DELETE
+================================ */
+dl.row dt {
+    font-weight: 600;
+    color: #555;
+}
+
+dl.row dd {
+    margin-bottom: 10px;
+}
+
+/* ================================
+   VALIDATION
+================================ */
+.text-danger {
+    font-size: 0.9em;
+}
+
+/* ================================
+   BACK TO LIST LINK
+================================ */
+div > a[asp-action="Index"],
+a[asp-action="Index"] {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: #e9ecef;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    a[asp-action="Index"]:hover {
+        background-color: #0d6efd;
+        color: #fff;
+        text-decoration: none;
+    }
+
+/* --- Style Premium identique à l'image Index --- */
+
+.page-title {
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+/* La carte blanche avec l'ombre de l'image */
+.content-card {
+    background: #ffffff !important;
+    padding: 30px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    border: none !important;
+    margin-top: 20px;
+}
+
+/* Style des inputs plus aérés */
+.premium-input {
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 12px !important;
+    background-color: #fdfdfd !important;
+}
+
+    .premium-input:focus {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1) !important;
+        outline: none;
+    }
+
+/* Boutons style "Index" */
+.btn-premium {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-blue {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+
+.btn-gray {
+    background-color: #6c757d !important;
+    color: white !important;
+}
+
+.btn-premium:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}

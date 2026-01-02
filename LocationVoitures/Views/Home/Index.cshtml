@@ -1,0 +1,118 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Tableau de Bord";
+}
+
+<style>
+    body {
+        background-color: #f4f7f6;
+    }
+
+    .card-voitures {
+        background: linear-gradient(45deg, #1e3c72, #2a5298);
+    }
+
+    .card-locations {
+        background: linear-gradient(45deg, #11998e, #38ef7d);
+    }
+
+    .card-clients {
+        background: linear-gradient(45deg, #4568dc, #b06ab3);
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+    .btn-premium {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+        .btn-premium:hover {
+            background-color: white;
+            color: #333;
+            text-decoration: none;
+        }
+
+    .badge-readonly {
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px dashed white;
+        padding: 5px 15px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold" style="color: #2c3e50;">Gestion Location Voiture</h1>
+        @if (SignInManager.IsSignedIn(User))
+        {
+            <p class="text-success fw-bold">Session active : Mode Administrateur</p>
+        }
+        else
+        {
+            <p class="text-muted">Mode consultation (Connectez-vous pour modifier)</p>
+        }
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white card-voitures mb-4">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title mb-3">🚗 Voitures</h5>
+                    <p class="card-text mb-4">Consultez le parc automobile et les disponibilités.</p>
+
+                    <a href="/Voitures" class="btn-premium">
+                        @(SignInManager.IsSignedIn(User) ? "Gérer / Ajouter" : "Consulter")
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white card-locations mb-4">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title mb-3">📅 Locations</h5>
+                    <p class="card-text mb-4">Suivre les contrats et les paiements enregistrés.</p>
+
+                    <a href="/Locations" class="btn-premium">
+                        @(SignInManager.IsSignedIn(User) ? "Gérer les contrats" : "Voir contrats")
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white card-clients mb-4">
+                <div class="card-body p-4 text-center">
+                    <h5 class="card-title mb-3">👤 Clients</h5>
+                    <p class="card-text mb-4">Accédez à la base de données des clients.</p>
+
+                    <a href="/Clients" class="btn-premium">
+                        @(SignInManager.IsSignedIn(User) ? "Modifier / Gérer" : "Voir clients")
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

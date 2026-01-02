@@ -1,0 +1,94 @@
+﻿@model GestLocationVoiture.Models.Location
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<style>
+    /* Style de base des boutons premium */
+    .btn-premium {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none !important;
+        border: none;
+        transition: all 0.3s ease;
+        color: white !important;
+        text-align: center;
+    }
+
+    /* Variante Bleue pour Save */
+    .btn-blue {
+        background-color: #0d6efd !important;
+    }
+
+    /* Variante Grise pour Back to List */
+    .btn-gray {
+        background-color: #6c757d !important;
+    }
+
+    /* Effet au survol */
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        filter: brightness(1.1);
+    }
+
+    /* Style de la carte de formulaire */
+    .content-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-top: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        font-weight: 600;
+        color: #495057;
+    }
+</style>
+
+<h1>Edit</h1>
+
+<h4>Location</h4>
+<hr />
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="IdLocation" />
+
+    <div class="form-group">
+        <label asp-for="DateDebut" class="control-label"></label>
+        <input asp-for="DateDebut" class="form-control" />
+        <span asp-validation-for="DateDebut" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DateFin" class="control-label"></label>
+        <input asp-for="DateFin" class="form-control" />
+        <span asp-validation-for="DateFin" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="MontantTotal" class="control-label"></label>
+        <input asp-for="MontantTotal" class="form-control" />
+        <span asp-validation-for="MontantTotal" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2 mt-4">
+        @* Bouton Save stylisé *@
+        <button type="submit" class="btn-premium btn-blue">Save</button>
+
+        @* Bouton Retour stylisé *@
+        <a asp-action="Index" class="btn-premium btn-gray">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

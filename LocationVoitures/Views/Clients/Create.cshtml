@@ -1,0 +1,66 @@
+﻿@model GestLocationVoiture.Models.Client
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<style>
+    /* Back to List Button */
+    .btn-back {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 16px;
+        background-color: #6c757d; /* gris */
+        color: #fff;
+        border-radius: 6px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+        .btn-back:hover {
+            background-color: #5c636a;
+            color: #fff;
+            text-decoration: none;
+        }
+</style>
+
+<h1>Create</h1>
+
+<h4>Client</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Nom" class="control-label"></label>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Prenom" class="control-label"></label>
+                <input asp-for="Prenom" class="form-control" />
+                <span asp-validation-for="Prenom" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Adresse" class="control-label"></label>
+                <input asp-for="Adresse" class="form-control" />
+                <span asp-validation-for="Adresse" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telephone" class="control-label"></label>
+                <input asp-for="Telephone" class="form-control" />
+                <span asp-validation-for="Telephone" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2 mt-4">
+                <button type="submit" class="btn-premium btn-blue">Create New</button>
+                <a asp-action="Index" class="btn-premium btn-gray">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

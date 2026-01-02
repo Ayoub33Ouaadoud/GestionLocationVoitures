@@ -1,0 +1,131 @@
+﻿@model IEnumerable<GestLocationVoiture.Models.Client>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<style>
+    /* Style spécifique pour le bouton CREATE NEW */
+    .btn-create-premium {
+        display: inline-flex;
+        align-items: center;
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        color: white !important;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        margin-bottom: 20px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+
+        .btn-create-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+            filter: brightness(1.1);
+        }
+
+        /* Optionnel : ajout d'un petit plus (+) avant le texte via CSS si vous n'avez pas FontAwesome */
+        .btn-create-premium::before {
+            margin-right: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    /* Style de base pour tous les boutons d'action */
+    .btn-premium {
+        display: inline-block;
+        padding: 7px 15px;
+        border-radius: 8px; /* Coins arrondis comme sur l'image */
+        font-weight: 600;
+        text-decoration: none !important;
+        transition: all 0.3s ease;
+        border: none;
+        font-size: 0.9rem;
+        color: white !important; /* Texte blanc par défaut */
+    }
+
+    /* Bleu (Create New / Agences) */
+    .btn-blue {
+        background-color: #0d6efd !important;
+    }
+
+    /* Couleurs spécifiques */
+    .btn-blue {
+        background-color: #0d6efd !important;
+    }
+
+    .btn-yellow {
+        background-color: #ffc107 !important;
+        color: #000 !important;
+    }
+
+    .btn-green {
+        background-color: #198754 !important;
+    }
+
+    .btn-red {
+        background-color: #dc3545 !important;
+    }
+
+    /* Effet au survol */
+    .btn-premium:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+</style>
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn-create-premium">Create New</a>
+</p>
+<table class="table-custom">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Prenom)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Adresse)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Telephone)
+            </th>
+            <th style="text-align: right;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nom)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Prenom)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Adresse)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Telephone)
+                </td>
+                <td style="text-align: right; white-space: nowrap;">
+                    @* Application des classes cadrées sur les boutons *@
+                    <a asp-action="Edit" asp-route-id="@item.IdClient" class="btn-premium btn-yellow">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.IdClient" class="btn-premium btn-green">Details</a>
+                    <a asp-action="Delete" asp-route-id="@item.IdClient" class="btn-premium btn-red">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

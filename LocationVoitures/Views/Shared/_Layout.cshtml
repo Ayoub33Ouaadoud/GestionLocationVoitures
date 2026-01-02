@@ -1,0 +1,143 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - LocationVoitures</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LocationVoitures.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --edit-yellow: #ffc107;
+            --details-green: #198754;
+            --delete-danger: #dc3545;
+            --back-gray: #6c757d;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- Barre de Navigation --- */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-blue) !important;
+            margin-right: 30px;
+        }
+
+        .navbar-nav {
+            gap: 12px; /* Espace entre les boutons */
+        }
+
+        /* --- TOUS LES BOUTONS DE NAV (Home, Voitures, Agences, etc.) --- */
+        .nav-link-custom {
+            background-color: var(--primary-blue) !important; /* Bleu pour tous */
+            color: #ffffff !important; /* Texte blanc pour tous */
+            font-weight: 600;
+            padding: 8px 18px !important;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none !important;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(13, 110, 253, 0.15);
+            text-align: center;
+            border: none;
+        }
+
+            /* Effet au survol pour tous les boutons */
+            .nav-link-custom:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+                filter: brightness(1.1); /* Brillance au survol */
+                color: #ffffff !important;
+            }
+
+            /* État cliqué/actif */
+            .nav-link-custom:active {
+                transform: translateY(0);
+            }
+
+        /* --- Styles des Tableaux --- */
+        .table-custom {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+            background: white;
+            margin-top: 20px;
+        }
+
+            .table-custom thead {
+                background: var(--primary-blue);
+                color: white;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">LocationVoitures</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link-custom" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link-custom" asp-controller="Voitures" asp-action="Index">Voitures</a>
+                            </li>
+                            <li class="nav-item">
+                                @* Exemple de classe "active-link" si vous êtes sur la page Agences *@
+                                <a class="nav-link-custom active-link" asp-controller="Agences" asp-action="Index">Agences</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link-custom" asp-controller="Clients" asp-action="Index">Clients</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link-custom" asp-controller="Locations" asp-action="Index">Locations</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link-custom" asp-controller="Paiements" asp-action="Index">Paiements</a>
+                            </li>
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
